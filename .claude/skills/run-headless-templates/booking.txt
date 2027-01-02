@@ -1,0 +1,19 @@
+# Home, services, calendar, then the Wix-hosted checkout.
+nav /
+wait id:home.section.services
+ss home
+click id:home.book-now.cta
+wait id:service-list.container
+ss book-now
+click id:service-item.book-now.cta
+wait .day_with_slot
+# The calendar opens on today, which may have no slots left.
+click button.day_with_slot:not([disabled]) >> nth=-1
+wait id:calendar.slot.cta
+click id:calendar.slot.cta
+wait text=Main Office
+ss calendar
+click id:calendar.checkout.cta
+wait text=Booking Details
+text #SITE_CONTAINER
+check

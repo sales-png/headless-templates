@@ -1,0 +1,19 @@
+# Log in, look at the account pages, log out.
+nav /account/my-account
+wait text=member@example.com
+url
+ss my-account
+nav /account/my-bookings
+wait text=Intro Session
+ss my-bookings
+nav /account/my-plans
+wait text=ACTIVE
+click text=Log Out
+wait text=Log In
+url
+nav /plans
+wait id:plan-list.container
+ss plans
+click id:plan-item.checkout.cta
+wait text=Order summary
+check
